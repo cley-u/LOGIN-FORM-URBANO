@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ABOUT YOU(Sign Up)</title>
+<style>
+  :root {
+    --primary-color: #06011b;
+    --secondary-color: #03396c;
+    --bg-light: #cb9393;
+    --bg-dark: #2c1920;
+    --text-light: #333;
+    --text-dark: #f0f0f0;
+    --card-light: #ffffff;
+    --card-dark: #2b2b3c;
+    --input-light: #f7f7f7;
+    --input-dark: #3a3a4f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background-image: url('wew.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+  }
+
+  #theme-toggle-checkbox {
+    display: none;
+  }
+
+  #theme-toggle-checkbox:checked ~ .container {
+    background: var(--card-dark);
+    color: var(--text-dark);
+  }
+
+  #theme-toggle-checkbox:checked ~ .container input,
+  #theme-toggle-checkbox:checked ~ .container select,
+  #theme-toggle-checkbox:checked ~ .container textarea {
+    background: var(--input-dark);
+    color: white;
+  }
+
+  #theme-toggle-checkbox:checked ~ .container .theme-toggle span::after {
+    content: 'Light Mode';
+  }
+
+  #theme-toggle-checkbox:not(:checked) ~ .container .theme-toggle span::after {
+    content: 'Dark Mode';
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    background: var(--card-light);
+    color: var(--text-light);
+    padding: 40px 35px;
+    border-radius: 20px;
+    width: 95%;
+    max-width: 650px;
+    max-height: 95vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+    margin: 0 auto;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+    font-weight: 700;
+  }
+
+  form {
+    width: 100%;
+  }
+
+  fieldset {
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+  }
+
+  legend {
+    padding: 0 12px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+
+  small {
+    font-size: 12px;
+    color: #666;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="date"],
+  input[type="time"],
+  input[type="color"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="range"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--input-light);
+    font-size: 15px;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--primary-color);
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    margin-right: 6px;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .input-row .form-group {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .color-picker {
+    height: 45px;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.4s ease, background 0.5s;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    transform: scale(1.03);
+  }
+
+  .back-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  .back-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .theme-toggle {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: inherit;
+  }
+
+  .theme-toggle label {
+    cursor: pointer;
+  }
+
+  .hobby-checkboxes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hobby-checkboxes input[type="checkbox"] {
+    margin-left: 0;
+    margin-right: 6px;
+    cursor: pointer;
+  }
+
+  .preferences-checkboxes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .preferences-checkboxes input[type="radio"] {
+    margin-left: 0;
+    margin-right: 6px;
+    cursor: pointer;
+  }
+
+  .contactmethod-checkboxes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .contactmethod-checkboxes input[type="checkbox"] {
+    margin-left: 0;
+    margin-right: 6px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 680px) {
+    .input-row {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container {
+      padding: 25px 20px;
+    }
+    h2 {
+      font-size: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+<input type="checkbox" id="theme-toggle-checkbox" />
+<div class="container">
+
+  <h2>Sign Up</h2>
+
+  <form>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label for="fullname">Full Name *</label>
+        <input type="text" id="fullname" placeholder="Your Full Name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" placeholder="Your Email" required />
+      </div>
+    </div>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input type="password" id="password" placeholder="At least 8 characters" required minlength="8" />
+      </div>
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password *</label>
+        <input type="password" id="confirm-password" placeholder="Confirm Password" required
+          oninput="this.setCustomValidity(this.value != document.getElementById('password').value ? 'Passwords do not match.' : '')"
+          oninvalid="this.setCustomValidity('Passwords do not match.')" />
+      </div>
+    </div>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label for="contact">Contact Number</label>
+        <input type="tel" id="contact" placeholder="e.g. 123-456-7890" />
+      </div>
+      <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" placeholder="Your City" />
+      </div>
+    </div>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label for="birthdate">Birth Date</label>
+        <input type="date" id="birthdate" />
+      </div>
+      <div class="form-group">
+        <label>Hobby</label>
+        <div class="hobby-checkboxes">
+          <label><input type="checkbox" name="hobby" value="reading" />Reading</label>
+          <label><input type="checkbox" name="hobby" value="sports" />Sports</label>
+          <label><input type="checkbox" name="hobby" value="gaming" />Gaming</label>
+          <label><input type="checkbox" name="hobby" value="music" />Music</label>
+          <label><input type="checkbox" name="hobby" value="traveling" />Traveling</label>
+          <label><input type="checkbox" name="hobby" value="cooking" />Cooking</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label for="preferred-time">Preferred Time</label>
+        <input type="time" id="preferred-time" />
+      </div>
+      <div class="form-group">
+        <label for="satisfaction">Satisfaction Level</label>
+        <input type="range" id="satisfaction" min="1" max="10" />
+        <small>Slide to rate your experience (1-10)</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="color">Favorite Color</label>
+      <input type="color" id="color" value="#ff007f" class="color-picker" />
+    </div>
+
+    <fieldset>
+      <legend>Additional Information</legend>
+
+      <div class="form-group">
+        <label for="bio">Bio</label>
+        <textarea id="bio" placeholder="Tell us about yourself..." rows="4"></textarea>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label for="country">Country</label>
+          <select id="country" required>
+            <option value="" disabled selected>Select your country</option>
+            <option value="usa">USA</option>
+            <option value="canada">Canada</option>
+            <option value="uk">UK</option>
+            <option value="philippines">Philippines</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group"
+        <div class="form-group">
+          <label for="province">Province / City</label>
+          <input type="text" id="province" placeholder="City or province you belong to" />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Preferences</legend>
+      <div class="form-group">
+        <label>Preferences</label>
+        <div class="preferences-checkboxes">
+          <label><input type="radio" name="newsletter" value="newsletter">Newsletter</label>
+          <label><input type="radio" name="updates" value="updates">Updates</label>
+          <label><input type="radio" name="notification" value="notification">Notification</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Contact Method</legend>
+      <div class="contactmethod-checkboxes">
+        <label><input type="checkbox" name="phone" value="phone">Phone</label>
+        <label><input type="checkbox" name="email" value="email">Email</label>
+        <label><input type="checkbox" name="sms" value="sms">SMS</label>
+      </div>
+    </fieldset>
+
+    <button type="reset" class="reset-btn">Reset</button>
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <div class="back-link">
+    <p>Already have an account? <a href="index.html">Login</a></p>
+  </div>
+
+  <div class="theme-toggle">
+    <label for="theme-toggle-checkbox">
+      <span></span>
+    </label>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ABOUT YOU(login)</title>
+<style>
+  :root {
+    --primary-color: #06011b;
+    --secondary-color: #03396c;
+    --bg-light: #cb9393;
+    --bg-dark: #2c1920;
+    --text-light: #333;
+    --text-dark: #f0f0f0;
+    --card-light: #ffffff;
+    --card-dark: #2b2b3c;
+    --input-light: #f7f7f7;
+    --input-dark: #3a3a4f;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+  html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+
+  body { background-image: url('wew.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; }
+
+  .overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 0; }
+
+  #theme-toggle-checkbox { display: none; }
+
+  #theme-toggle-checkbox:checked ~ .container { background: var(--card-dark); color: var(--text-dark); }
+  
+  #theme-toggle-checkbox:checked ~ .container input { background: var(--input-dark); color: white; }
+
+  #theme-toggle-checkbox:checked ~ .container .theme-toggle span::after { content: 'Light Mode'; }
+
+  #theme-toggle-checkbox:not(:checked) ~ .container .theme-toggle span::after { content: 'Dark Mode'; }
+  
+  .container { position: relative; z-index: 1; background: var(--card-light); color: var(--text-light); padding: 40px 30px; border-radius: 20px; width: 100%; max-width: 400px;
+     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); transition: all 0.3s ease-in-out; margin: 0 auto; position: relative; top: 50%; transform: translateY(-50%); }
+
+  h2 { text-align: center; margin-bottom: 24px; font-weight: 700; }
+
+  .form-group { margin-bottom: 18px; }
+
+  label { font-weight: 500; display: block; margin-bottom: 6px; }
+
+  input[type="text"], input[type="password"], input[type="email"] { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--input-light); transition: background 0.3s, color 0.3s; }
+
+  input:focus { outline: 2px solid var(--primary-color); }
+  button { width: 100%; padding: 12px; background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); border: none; color: rgb(249, 247, 247);
+     font-weight: bold; font-size: 16px; border-radius: 10px; cursor: pointer; transition: transform 0.4s ease, background 0.5s; }
+
+  button:hover { transform: scale(1.03); }
+
+  .toggle-link { text-align: center; margin-top: 15px; font-size: 14px; }
+
+  .toggle-link span { color: var(--primary-color); cursor: pointer; font-weight: 600; }
+
+  .theme-toggle { text-align: center; margin-top: 10px; font-size: 14px; color: inherit; }
+
+  .theme-toggle label { cursor: pointer; }
+
+  @media (max-width:480px) { .container { padding: 30px 20px; } h2 { font-size: 22px; } }
+
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+<input type="checkbox" id="theme-toggle-checkbox" />
+<div class="container" id="form-container">
+
+  <h2 id="form-title">ABOUT YOU</h2>
+
+  <form id="auth-form">
+    <div class="form-group">
+      <label for="username">username</label>
+      <input type="text" id="username" placeholder="username" />
+    </div>
+
+    <div class="form-group">
+      <label for="Serial code">Password</label>
+      <input type="password" id="password" placeholder="password" /> 
+    </div>
+    <button type="submit">Access</button>
+  </form>
+
+  <div class="toggle-link">
+    if you want join just click <a href="DADA.html"><span>Join us</span></a>
+  </div>
+
+  <div class="theme-toggle">
+    <label for="theme-toggle-checkbox">
+      <span></span>
+    </label>
+  </div>
+</div>
+
+</body>
+</html>
